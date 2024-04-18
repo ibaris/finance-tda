@@ -7,6 +7,19 @@ from os.path import basename, dirname, join, splitext
 from setuptools import find_packages, setup
 
 
+# Function to read the contents of requirements.txt
+def read_requirements():
+    """Read requirements.txt, returning a list of dependencies.
+
+    Returns
+    -------
+    list of str
+        List containing the names of the required packages.
+    """
+    with open('requirements.txt', encoding='utf-8') as file:
+        return file.read().splitlines()
+
+
 def read(*names, **kwargs):
     with io.open(join(dirname(__file__), *names), encoding=kwargs.get('encoding', 'utf8')) as fh:
         return fh.read()
@@ -28,6 +41,7 @@ setup(
     long_description_content_type='text/markdown',
     packages=find_packages('src'),
     package_dir={'': 'src'},
+    install_requires=read_requirements(),  # Required packages
     py_modules=[splitext(basename(path))[0] for path in glob('src/*.py')],
     include_package_data=True,
     zip_safe=False,
@@ -63,9 +77,6 @@ setup(
         # eg: 'keyword1', 'keyword2', 'keyword3',
     ],
     python_requires='>=3.7',
-    install_requires=[
-        # eg: 'aspectlib==1.1.1', 'six>=1.7',
-    ],
     extras_require={
         # eg:
         #   'rst': ['docutils>=0.11'],
