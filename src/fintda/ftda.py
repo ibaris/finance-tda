@@ -103,7 +103,7 @@ class FinTDA:
 
         if len(weights) != returns.shape[1]:
             raise ValueError("The length of the weights must be equal to the number of assets in the portfolio. "
-                             "The current length of the weights is {len(weights)} and the number of assets in the portfolio is {returns.shape[1]}.")
+                             f"The current length of the weights is {len(weights)} and the number of assets in the portfolio is {returns.shape[1]}.")
 
         if np.sum(weights) != 1:
             weights = np.array(weights) / np.sum(weights)
