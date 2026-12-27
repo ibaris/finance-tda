@@ -118,3 +118,18 @@ Souto, H.G. (2023). Topological Tail Dependence: Evidence from Forecasting Reali
 
 The initial implementation from `hugogobato` can be found at:
 [Topological Tail-Dependence Evidence](https://github.com/hugogobato/Topological-Tail-Dependence-Evidence-from-Forecasting-Realized-Volatility?tab=readme-ov-file)
+
+## Moving diagram benchmark
+
+After installing the package, run `python benchmark_moving.py` from the
+repository root. It compares the default Wasserstein moving distances
+with a benchmark-only variant that retains a right-hand diagram until
+its window becomes the left-hand one. It checks values and date indices
+for two widths on 64 synthetic rows. Both paths retain the original
+one-row gap and shortened last slice. Both runs include progress
+display overhead and each trial starts with an empty cache. The package API and its cache behavior are unchanged.
+
+Each case checks repeated outputs against a warm-up and reports median wall
+and process CPU times over three runs. Peak Python allocations are measured
+separately with `tracemalloc` and exclude some native memory. Compare runs
+on the same machine. No market data download is required.
